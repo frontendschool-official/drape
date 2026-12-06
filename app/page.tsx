@@ -4,7 +4,6 @@ import { CategoryChips } from "@/components/CategoryChips";
 import { ProductGrid } from "@/components/ProductGrid";
 import { listProducts } from "@/lib/catalog";
 
-
 // Product data comes from the database: refresh it every minute
 export const revalidate = 60;
 

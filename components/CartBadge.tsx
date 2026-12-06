@@ -15,7 +15,9 @@ export function CartBadge() {
       aria-label={`Cart, ${count} items`}
       className="relative flex h-7 w-7 items-center justify-center rounded-md border-2 border-ink focus:outline-none focus:ring-2 focus:ring-ink"
     >
-      <span aria-hidden className="text-xs">🛍</span>
+      <span aria-hidden className="text-xs">
+        🛍
+      </span>
       {count > 0 && (
         <span
           data-testid="cart-count"

@@ -4,11 +4,11 @@ A **subagent** is a specialist with its own instructions, its own tools and its 
 
 Agents live in `.claude/agents/`, one file each. You can also create them with the `/agents` command.
 
-| Agent | Job | Tools |
-| --- | --- | --- |
-| [`tester`](../.claude/agents/tester.md) | Vitest unit tests + Playwright flows, then run them | Read, Edit, Write, Bash, Glob, Grep |
-| [`designer-check`](../.claude/agents/designer-check.md) | Screenshot pages and compare with Figma frames | Read, Bash, Glob, Figma MCP (read) |
-| [`reviewer`](../.claude/agents/reviewer.md) | Bugs, accessibility, performance; **read only** | Read, Grep, Glob |
+| Agent                                                   | Job                                                 | Tools                               |
+| ------------------------------------------------------- | --------------------------------------------------- | ----------------------------------- |
+| [`tester`](../.claude/agents/tester.md)                 | Vitest unit tests + Playwright flows, then run them | Read, Edit, Write, Bash, Glob, Grep |
+| [`designer-check`](../.claude/agents/designer-check.md) | Screenshot pages and compare with Figma frames      | Read, Bash, Glob, Figma MCP (read)  |
+| [`reviewer`](../.claude/agents/reviewer.md)             | Bugs, accessibility, performance; **read only**     | Read, Grep, Glob                    |
 
 ## Run them
 

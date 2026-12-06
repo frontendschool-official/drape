@@ -14,22 +14,22 @@ Design the data model + API for DRAPE. Read the frontend first. No code yet.
 users ──< orders ──< order_items >── products
 ```
 
-| Table | Columns |
-| --- | --- |
-| `products` | id, name, price, category, color, stock |
-| `orders` | id, user_id, status (`pending` / `paid`), total, stripe_session_id, created_at |
-| `order_items` | order_id, product_id, **price at purchase time**, qty |
-| users | managed by Supabase Auth (`auth.users`) |
+| Table         | Columns                                                                        |
+| ------------- | ------------------------------------------------------------------------------ |
+| `products`    | id, name, price, category, color, stock                                        |
+| `orders`      | id, user_id, status (`pending` / `paid`), total, stripe_session_id, created_at |
+| `order_items` | order_id, product_id, **price at purchase time**, qty                          |
+| users         | managed by Supabase Auth (`auth.users`)                                        |
 
 `order_items` keeps the price at the moment of purchase, so old orders stay correct if a price changes.
 
 ## API contract
 
-| Route | In | Out | Auth |
-| --- | --- | --- | --- |
-| `POST /api/checkout` | cart items (id, qty) | Stripe Checkout URL | required |
-| `POST /api/webhooks/stripe` | Stripe event | 200 | Stripe signature |
-| `GET /api/orders` | — | my orders | required, **own orders only** |
+| Route                       | In                   | Out                 | Auth                          |
+| --------------------------- | -------------------- | ------------------- | ----------------------------- |
+| `POST /api/checkout`        | cart items (id, qty) | Stripe Checkout URL | required                      |
+| `POST /api/webhooks/stripe` | Stripe event         | 200                 | Stripe signature              |
+| `GET /api/orders`           | —                    | my orders           | required, **own orders only** |
 
 ## The change we made while reviewing the plan
 

@@ -4,11 +4,11 @@ CLAUDE.md and skills are **instructions**: Claude follows them well, but they ca
 
 Hooks live in [`.claude/settings.json`](../.claude/settings.json) (project settings, committed for the team). The scripts are in [`.claude/hooks/`](../.claude/hooks).
 
-| Event | Hook | What it does |
-| --- | --- | --- |
-| `PostToolUse` (`Edit\|Write\|MultiEdit`) | [`format.sh`](../.claude/hooks/format.sh) | Prettier + ESLint on the edited file; ESLint errors go back to Claude |
-| `PreToolUse` (`Edit\|Write\|MultiEdit`) | [`protect.sh`](../.claude/hooks/protect.sh) | Blocks edits to `.env*` and to existing migrations |
-| `Stop` | [`check.sh`](../.claude/hooks/check.sh) | Runs `typecheck` + `npm test` before Claude finishes |
+| Event                                    | Hook                                        | What it does                                                          |
+| ---------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
+| `PostToolUse` (`Edit\|Write\|MultiEdit`) | [`format.sh`](../.claude/hooks/format.sh)   | Prettier + ESLint on the edited file; ESLint errors go back to Claude |
+| `PreToolUse` (`Edit\|Write\|MultiEdit`)  | [`protect.sh`](../.claude/hooks/protect.sh) | Blocks edits to `.env*` and to existing migrations                    |
+| `Stop`                                   | [`check.sh`](../.claude/hooks/check.sh)     | Runs `typecheck` + `npm test` before Claude finishes                  |
 
 **Exit code 2** is the key. On `PreToolUse` it blocks the tool call. On `Stop` it stops Claude from finishing and sends stderr back to it, so it keeps working until the checks pass. (`check.sh` lets the turn end after one retry, so it can never loop forever.)
 

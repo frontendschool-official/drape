@@ -2,7 +2,7 @@
 
 **Ticket DRP-4:** build the Product page. The designer's review found two problems:
 
-1. The *Add to cart* button was a rounded **outline** button; the design has a **solid ink** button.
+1. The _Add to cart_ button was a rounded **outline** button; the design has a **solid ink** button.
 2. The price was regular weight; the design uses **extra bold**.
 
 ## Fix the cause, not the symptom

@@ -12,13 +12,13 @@ Run the security agent on the backend.
 
 > **HIGH** · `orders` · no row level security · a logged-in user can read other people's orders through Supabase's data API.
 
-Fix: [`drizzle/0001_orders_rls.sql`](../drizzle/0001_orders_rls.sql) turns on RLS with an *own orders only* policy (and the same for `order_items`; products are public to read).
+Fix: [`drizzle/0001_orders_rls.sql`](../drizzle/0001_orders_rls.sql) turns on RLS with an _own orders only_ policy (and the same for `order_items`; products are public to read).
 
 ```bash
 npm run db:migrate   # dev project
 ```
 
-> The app server connects with `DATABASE_URL` (a privileged role) and filters by the session user in [`lib/orders.ts`](../lib/orders.ts). RLS protects the *other* door: direct calls to Supabase's data API with a user's token.
+> The app server connects with `DATABASE_URL` (a privileged role) and filters by the session user in [`lib/orders.ts`](../lib/orders.ts). RLS protects the _other_ door: direct calls to Supabase's data API with a user's token.
 
 ## Tests for the unhappy paths
 

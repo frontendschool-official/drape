@@ -8,10 +8,20 @@ export async function createPendingOrder(userId: string, lines: PricedLine[], to
   const db = getDb();
   if (!db) throw new Error("Database not configured");
   return db.transaction(async (tx) => {
-    const [order] = await tx.insert(orders).values({ userId, total, status: "pending" }).returning();
-    await tx.insert(orderItems).values(
-      lines.map((l) => ({ orderId: order.id, productId: l.productId, price: l.price, qty: l.qty })),
-    );
+    const [order] = await tx
+      .insert(orders)
+      .values({ userId, total, status: "pending" })
+      .returning();
+    await tx
+      .insert(orderItems)
+      .values(
+        lines.map((l) => ({
+          orderId: order.id,
+          productId: l.productId,
+          price: l.price,
+          qty: l.qty,
+        })),
+      );
     return order;
   });
 }

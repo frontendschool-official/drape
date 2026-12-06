@@ -9,8 +9,7 @@ export interface PricedLine {
 }
 
 export type PricingResult =
-  | { ok: true; lines: PricedLine[]; total: number }
-  | { ok: false; unknownId: string };
+  { ok: true; lines: PricedLine[]; total: number } | { ok: false; unknownId: string };
 
 /**
  * Prices a cart using server-side product data.

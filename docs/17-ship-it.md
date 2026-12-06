@@ -18,12 +18,12 @@ When a run fails, give Claude the real log:
 CI failed. Here is the log: <paste>
 ```
 
-In the video, the E2E step failed because `STRIPE_SECRET_KEY` was undefined in CI. The fix is a **reference** to a GitHub secret (`${{ secrets.STRIPE_SECRET_KEY }}`). The key itself goes in *GitHub → Settings → Secrets and variables → Actions*, never in the file.
+In the video, the E2E step failed because `STRIPE_SECRET_KEY` was undefined in CI. The fix is a **reference** to a GitHub secret (`${{ secrets.STRIPE_SECRET_KEY }}`). The key itself goes in _GitHub → Settings → Secrets and variables → Actions_, never in the file.
 
 ## 3. Deploy with Vercel
 
 1. Import the repo in Vercel. Every merge to `main` deploys automatically.
-2. Add the environment variables from [`.env.example`](../.env.example) in *Vercel → Project → Settings → Environment Variables*. Use **test mode** Stripe keys until you go live.
+2. Add the environment variables from [`.env.example`](../.env.example) in _Vercel → Project → Settings → Environment Variables_. Use **test mode** Stripe keys until you go live.
 3. In Stripe, add a webhook endpoint `https://<your-domain>/api/webhooks/stripe` for `checkout.session.completed`, and put its signing secret in `STRIPE_WEBHOOK_SECRET`.
 4. Run the migrations against the production database **yourself** (`npm run db:migrate` with the production `DATABASE_URL`). The Supabase MCP stays on the dev project.
 

@@ -1,11 +1,6 @@
 import { NextResponse } from "next/server";
 
-export type ApiErrorCode =
-  | "BAD_REQUEST"
-  | "UNAUTHORIZED"
-  | "FORBIDDEN"
-  | "NOT_FOUND"
-  | "INTERNAL";
+export type ApiErrorCode = "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "INTERNAL";
 
 const STATUS: Record<ApiErrorCode, number> = {
   BAD_REQUEST: 400,

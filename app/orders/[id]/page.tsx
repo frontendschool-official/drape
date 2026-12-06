@@ -34,7 +34,9 @@ export default async function OrderPage({
       >
         {paid ? "✓" : "…"}
       </div>
-      <h1 className="mt-4 text-center text-2xl font-extrabold">{paid ? "Order paid" : "Payment processing"}</h1>
+      <h1 className="mt-4 text-center text-2xl font-extrabold">
+        {paid ? "Order paid" : "Payment processing"}
+      </h1>
       <p className="text-center text-xs text-muted">Order #{order.id.slice(0, 8)}</p>
       <dl className="mt-6 space-y-2 text-sm">
         <div className="flex justify-between rounded-card bg-surface p-3">
@@ -43,7 +45,9 @@ export default async function OrderPage({
         </div>
         <div className="flex justify-between rounded-card bg-surface p-3">
           <dt>Status</dt>
-          <dd className={paid ? "font-bold text-green-700" : "text-muted"}>{order.status.toUpperCase()}</dd>
+          <dd className={paid ? "font-bold text-green-700" : "text-muted"}>
+            {order.status.toUpperCase()}
+          </dd>
         </div>
       </dl>
       {!paid && <p className="mt-4 text-center text-xs text-muted">Refresh in a few seconds.</p>}

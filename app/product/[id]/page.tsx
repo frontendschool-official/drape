@@ -6,7 +6,6 @@ import { formatPrice } from "@/lib/format";
 
 const SIZES = ["S", "M", "L", "XL"];
 
-
 // Product data comes from the database: refresh it every minute
 export const revalidate = 60;
 
@@ -32,7 +31,13 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         <div className="flex gap-2">
           {SIZES.map((s) => (
             <label key={s} className="cursor-pointer">
-              <input type="radio" name="size" value={s} defaultChecked={s === "M"} className="peer sr-only" />
+              <input
+                type="radio"
+                name="size"
+                value={s}
+                defaultChecked={s === "M"}
+                className="peer sr-only"
+              />
               <span className="rounded-full bg-surface px-3 py-1 text-xs font-semibold peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:ring-2 peer-focus-visible:ring-ink">
                 {s}
               </span>
@@ -43,7 +48,12 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
       <div className="mt-4">
         <AddToCartButton
-          product={{ id: product.id, name: product.name, price: product.price, color: product.color }}
+          product={{
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            color: product.color,
+          }}
         />
       </div>
     </main>

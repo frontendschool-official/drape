@@ -4,7 +4,7 @@
 
 ## Steps
 
-1. Press **Shift+Tab** until you see *plan mode*. In plan mode Claude reads and thinks, but does not change files.
+1. Press **Shift+Tab** until you see _plan mode_. In plan mode Claude reads and thinks, but does not change files.
 2. Ask:
 
    ```

@@ -38,7 +38,9 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <form onSubmit={onSubmit} className="mt-8">
-      <h1 className="text-2xl font-extrabold">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
+      <h1 className="text-2xl font-extrabold">
+        {mode === "login" ? "Welcome back" : "Create your account"}
+      </h1>
       <p className="text-xs text-muted">
         {mode === "login" ? "Log in to continue to checkout" : "It takes less than a minute"}
       </p>
@@ -53,7 +55,9 @@ export function AuthForm({ mode }: AuthFormProps) {
             type={f}
             required
             minLength={f === "password" ? 8 : undefined}
-            autoComplete={f === "email" ? "email" : mode === "login" ? "current-password" : "new-password"}
+            autoComplete={
+              f === "email" ? "email" : mode === "login" ? "current-password" : "new-password"
+            }
             className="mt-1 w-full rounded-card bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
           />
         </div>
@@ -76,11 +80,23 @@ export function AuthForm({ mode }: AuthFormProps) {
       <p className="mt-4 text-center text-xs text-muted">
         {mode === "login" ? (
           <>
-            New here? <Link href={`/signup?next=${encodeURIComponent(next)}`} className="font-bold text-ink underline">Create an account</Link>
+            New here?{" "}
+            <Link
+              href={`/signup?next=${encodeURIComponent(next)}`}
+              className="font-bold text-ink underline"
+            >
+              Create an account
+            </Link>
           </>
         ) : (
           <>
-            Already have an account? <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-bold text-ink underline">Log in</Link>
+            Already have an account?{" "}
+            <Link
+              href={`/login?next=${encodeURIComponent(next)}`}
+              className="font-bold text-ink underline"
+            >
+              Log in
+            </Link>
           </>
         )}
       </p>

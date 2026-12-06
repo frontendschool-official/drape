@@ -4,7 +4,7 @@ Test mode only: no real money moves.
 
 ## The flow
 
-1. **Our server** ([`/api/checkout`](../app/api/checkout/route.ts)) checks the session, reads prices from the DB, creates a *pending* order and a Stripe Checkout Session.
+1. **Our server** ([`/api/checkout`](../app/api/checkout/route.ts)) checks the session, reads prices from the DB, creates a _pending_ order and a Stripe Checkout Session.
 2. **Stripe's page** takes the payment.
 3. **Our webhook** ([`/api/webhooks/stripe`](../app/api/webhooks/stripe/route.ts)) verifies Stripe's signature, then on `checkout.session.completed` marks the order as paid ([`markOrderPaid`](../lib/orders.ts)).
 

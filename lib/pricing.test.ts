@@ -22,6 +22,9 @@ describe("priceCart", () => {
   });
 
   it("rejects unknown products", async () => {
-    expect(await priceCart([{ id: "nope", qty: 1 }], lookup)).toEqual({ ok: false, unknownId: "nope" });
+    expect(await priceCart([{ id: "nope", qty: 1 }], lookup)).toEqual({
+      ok: false,
+      unknownId: "nope",
+    });
   });
 });

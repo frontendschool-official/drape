@@ -14,7 +14,8 @@
    ```
 
    Or install Figma's plugin for Claude Code, which adds the MCP server **and** Figma's skills.
-3. Start Claude, type `/mcp`, choose **figma**, then **Authenticate**. Allow access in the browser. The status changes to *connected*.
+
+3. Start Claude, type `/mcp`, choose **figma**, then **Authenticate**. Allow access in the browser. The status changes to _connected_.
 4. In Figma, right-click the **Home** frame, choose **Copy link to selection**, and ask Claude:
 
    ```

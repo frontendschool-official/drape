@@ -98,7 +98,9 @@ describe("POST /api/webhooks/stripe", () => {
   it("checkout.session.completed → marks the order paid", async () => {
     constructEvent.mockReturnValue({
       type: "checkout.session.completed",
-      data: { object: { id: "cs_test_1", payment_status: "paid", metadata: { orderId: "order-1" } } },
+      data: {
+        object: { id: "cs_test_1", payment_status: "paid", metadata: { orderId: "order-1" } },
+      },
     });
     const req = new Request("http://localhost/api/webhooks/stripe", {
       method: "POST",

@@ -13,7 +13,7 @@
 
 2. In Claude, run `/init`. Claude reads the project and writes `CLAUDE.md`.
 3. Make it specific. See [`CLAUDE.md`](../CLAUDE.md): stack, commands, structure and the rules that matter.
-4. Test it: start a fresh session and ask *"What are the rules for this project?"*
+4. Test it: start a fresh session and ask _"What are the rules for this project?"_
 
 > This repo pins **Next.js 15**, which is what the video shows. In Next.js 16 the `middleware.ts` file (chapter 13) is called `proxy.ts`.
 

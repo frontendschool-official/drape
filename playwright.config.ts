@@ -8,5 +8,10 @@ export default defineConfig({
   // Start the app locally unless BASE_URL points at a deployed site (daily smoke test, chapter 17)
   webServer: process.env.BASE_URL
     ? undefined
-    : { command: "npm run build && npm run start", url: baseURL, reuseExistingServer: true, timeout: 180_000 },
+    : {
+        command: "npm run build && npm run start",
+        url: baseURL,
+        reuseExistingServer: true,
+        timeout: 180_000,
+      },
 });

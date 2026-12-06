@@ -4,7 +4,9 @@ let raw = "";
 process.stdin.on("data", (c) => (raw += c));
 process.stdin.on("end", () => {
   try {
-    const value = process.argv[2].split(".").reduce((o, k) => (o == null ? o : o[k]), JSON.parse(raw));
+    const value = process.argv[2]
+      .split(".")
+      .reduce((o, k) => (o == null ? o : o[k]), JSON.parse(raw));
     process.stdout.write(value == null ? "" : String(value));
   } catch {
     process.stdout.write("");
