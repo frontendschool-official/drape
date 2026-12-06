@@ -1,12 +1,5 @@
+import type { CartLine } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
-
-export interface CartLine {
-  id: string;
-  name: string;
-  price: number;
-  color: string;
-  qty: number;
-}
 
 interface CartItemProps {
   line: CartLine;

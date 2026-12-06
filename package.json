@@ -13,7 +13,8 @@
   "dependencies": {
     "next": "15.5.29",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.7",

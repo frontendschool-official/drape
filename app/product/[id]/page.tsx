@@ -38,7 +38,9 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       </fieldset>
 
       <div className="mt-4">
-        <AddToCartButton productId={product.id} />
+        <AddToCartButton
+          product={{ id: product.id, name: product.name, price: product.price, color: product.color }}
+        />
       </div>
     </main>
   );

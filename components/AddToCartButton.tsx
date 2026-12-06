@@ -1,10 +1,14 @@
+"use client";
+
+import { useCart } from "@/lib/cart-store";
+import type { NewLine } from "@/lib/cart";
 import { Button } from "./Button";
 
 interface AddToCartButtonProps {
-  productId: string;
+  product: NewLine;
 }
 
-// The cart store is added in chapter 08
-export function AddToCartButton({ productId }: AddToCartButtonProps) {
-  return <Button data-product-id={productId}>Add to cart</Button>;
+export function AddToCartButton({ product }: AddToCartButtonProps) {
+  const add = useCart((s) => s.add);
+  return <Button onClick={() => add(product)}>Add to cart</Button>;
 }
