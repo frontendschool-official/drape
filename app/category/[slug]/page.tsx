@@ -5,6 +5,10 @@ import { ProductGrid } from "@/components/ProductGrid";
 import { CATEGORIES, type Category } from "@/lib/products";
 import { listProducts } from "@/lib/catalog";
 
+
+// Product data comes from the database: refresh it every minute
+export const revalidate = 60;
+
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const category = CATEGORIES.find((c) => c.slug === slug && c.slug !== "all");

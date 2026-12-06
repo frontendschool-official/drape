@@ -6,6 +6,10 @@ import { formatPrice } from "@/lib/format";
 
 const SIZES = ["S", "M", "L", "XL"];
 
+
+// Product data comes from the database: refresh it every minute
+export const revalidate = 60;
+
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const product = await findProduct(id);

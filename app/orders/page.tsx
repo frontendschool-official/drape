@@ -1,4 +1,8 @@
 import Link from "next/link";
+
+// Per-user data: always render on request, never at build time
+export const dynamic = "force-dynamic";
+
 import { redirect } from "next/navigation";
 import { Header } from "@/components/Header";
 import { getUser } from "@/lib/supabase/server";
