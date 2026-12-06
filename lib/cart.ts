@@ -9,11 +9,13 @@ export interface CartLine {
 
 export type NewLine = Omit<CartLine, "qty">;
 
-// First version, as Claude wrote it in chapter 08.
-// BUG: when the item is already in the cart it increments qty AND pushes a new line.
+// Fixed in chapter 08: increment the existing line, or add a new one, never both.
 export function addItem(items: CartLine[], product: NewLine, qty = 1): CartLine[] {
-  const next = items.map((i) => (i.id === product.id ? { ...i, qty: i.qty + qty } : i));
-  return [...next, { ...product, qty }];
+  const exists = items.some((i) => i.id === product.id);
+  if (exists) {
+    return items.map((i) => (i.id === product.id ? { ...i, qty: i.qty + qty } : i));
+  }
+  return [...items, { ...product, qty }];
 }
 
 export function removeItem(items: CartLine[], id: string): CartLine[] {
