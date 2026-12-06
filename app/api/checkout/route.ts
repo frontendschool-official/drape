@@ -3,10 +3,14 @@ import { apiError } from "@/lib/api";
 import { checkoutSchema } from "@/lib/validation";
 import { priceCart } from "@/lib/pricing";
 import { findProduct } from "@/lib/catalog";
+import { getUser } from "@/lib/supabase/server";
 
-// Fixed in chapter 12: every price is read from the database via lib/pricing.ts.
-// The session check is added in chapter 13 and Stripe in chapter 14.
+// Stripe is added in chapter 14.
 export async function POST(req: Request) {
+  // Protected route: check the session first (api-conventions skill)
+  const user = await getUser();
+  if (!user) return apiError("UNAUTHORIZED", "Log in to check out");
+
   const parsed = checkoutSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return apiError("BAD_REQUEST", "Invalid cart");
 

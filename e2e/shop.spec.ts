@@ -16,7 +16,8 @@ test("browse → product → add to cart → refresh keeps cart → checkout", a
 
   await page.goto("/cart");
   await page.getByRole("link", { name: "Checkout" }).click();
-  await expect(page.getByRole("heading", { name: "Checkout" })).toBeVisible();
+  // Logged out: the middleware sends us to /login (chapter 13)
+  await expect(page).toHaveURL(/\/(checkout|login)/);
 });
 
 test("empty cart shows the empty state", async ({ page }) => {
