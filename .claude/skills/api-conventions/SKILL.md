@@ -10,4 +10,5 @@ description: Use when creating or editing API routes (app/api/**) or server acti
   Status codes: 400 bad input, 401 not logged in, 403 not allowed, 404 not found, 500 unexpected.
 - **Protected routes check the session first**, before reading the body.
 - **Database calls live in `lib/`**, never inside the route file.
+- **NEVER trust prices, totals or user ids from the client.** Read prices from the database (`lib/pricing.ts`) and the user id from the session.
 - Routes return JSON only; never leak stack traces or SQL errors.
