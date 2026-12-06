@@ -2,14 +2,15 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { CategoryChips } from "@/components/CategoryChips";
 import { ProductGrid } from "@/components/ProductGrid";
-import { CATEGORIES, getProducts, type Category } from "@/lib/products";
+import { CATEGORIES, type Category } from "@/lib/products";
+import { listProducts } from "@/lib/catalog";
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const category = CATEGORIES.find((c) => c.slug === slug && c.slug !== "all");
   if (!category) notFound();
 
-  const products = getProducts(slug as Category);
+  const products = await listProducts(slug as Category);
   return (
     <main className="mx-auto max-w-md px-4 pb-10">
       <Header />

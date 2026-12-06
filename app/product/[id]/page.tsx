@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { AddToCartButton } from "@/components/AddToCartButton";
-import { getProduct } from "@/lib/products";
+import { findProduct } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
 
 const SIZES = ["S", "M", "L", "XL"];
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const product = getProduct(id);
+  const product = await findProduct(id);
   if (!product) notFound();
 
   return (
