@@ -29,6 +29,7 @@ function toProduct(row: typeof products.$inferSelect): Product {
     name: row.name,
     price: row.price,
     category: row.category as Category,
-    color: row.color,
+    image: row.image,
+    description: row.description,
   };
 }

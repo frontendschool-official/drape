@@ -15,6 +15,13 @@
       "when": 1796585741667,
       "tag": "0001_orders_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796621590142,
+      "tag": "0002_figma_kit",
+      "breakpoints": true
     }
   ]
 }

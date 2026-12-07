@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { Header } from "@/components/Header";
+import { AppHeader } from "@/components/AppHeader";
 import { AuthForm } from "@/components/AuthForm";
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto max-w-md px-4 pb-10">
-      <Header />
+    <main>
+      <AppHeader title="Log In" backHref="/profile" />
       <Suspense>
         <AuthForm mode="login" />
       </Suspense>

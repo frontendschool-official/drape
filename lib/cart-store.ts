@@ -7,8 +7,9 @@ import { addItem, removeItem, updateQty, type CartLine, type NewLine } from "./c
 interface CartState {
   items: CartLine[];
   add: (product: NewLine) => void;
-  remove: (id: string) => void;
-  setQty: (id: string, qty: number) => void;
+  /** key = lineKey(line), i.e. "<product id>:<size>" */
+  remove: (key: string) => void;
+  setQty: (key: string, qty: number) => void;
   clear: () => void;
 }
 
@@ -17,10 +18,11 @@ export const useCart = create<CartState>()(
     (set, get) => ({
       items: [],
       add: (p) => set({ items: addItem(get().items, p) }),
-      remove: (id) => set({ items: removeItem(get().items, id) }),
-      setQty: (id, q) => set({ items: updateQty(get().items, id, q) }),
+      remove: (key) => set({ items: removeItem(get().items, key) }),
+      setQty: (key, q) => set({ items: updateQty(get().items, key, q) }),
       clear: () => set({ items: [] }),
     }),
-    { name: "drape-cart" },
+    // v2: lines now carry image + size (Figma kit rebuild). Old v1 carts are dropped.
+    { name: "drape-cart", version: 2, migrate: () => ({ items: [] }) },
   ),
 );

@@ -1,35 +1,60 @@
 import { describe, expect, it } from "vitest";
-import { addItem, cartTotal, countItems, removeItem, updateQty, type NewLine } from "./cart";
+import {
+  addItem,
+  cartTotal,
+  countItems,
+  lineKey,
+  removeItem,
+  updateQty,
+  type NewLine,
+} from "./cart";
 
-const shirt: NewLine = { id: "linen-shirt", name: "Linen Shirt", price: 1899, color: "#C9B8A6" };
-const tote: NewLine = { id: "canvas-tote", name: "Canvas Tote", price: 999, color: "#A8B59A" };
+const scarf: NewLine = {
+  id: "wool-blend-scarf",
+  name: "Wool Blend Scarf",
+  price: 3499,
+  image: "/products/wool-blend-scarf.png",
+  size: "M",
+};
+const tote: NewLine = {
+  id: "canvas-tote-bag",
+  name: "Canvas Tote Bag",
+  price: 1999,
+  image: "/products/canvas-tote-bag.png",
+  size: "M",
+};
 
 describe("cart", () => {
   it("adds a new item with qty 1", () => {
-    const items = addItem([], shirt);
+    const items = addItem([], scarf);
     expect(items).toHaveLength(1);
     expect(items[0].qty).toBe(1);
   });
 
   it("adding the same item twice gives qty 2, not a second line (DRP-7 regression)", () => {
-    const items = addItem(addItem([], shirt), shirt);
+    const items = addItem(addItem([], scarf), scarf);
     expect(items).toHaveLength(1);
     expect(countItems(items)).toBe(2);
   });
 
+  it("the same product in another size is a separate line", () => {
+    const items = addItem(addItem([], scarf), { ...scarf, size: "L" });
+    expect(items).toHaveLength(2);
+  });
+
   it("removes an item", () => {
-    expect(removeItem(addItem([], shirt), shirt.id)).toEqual([]);
+    expect(removeItem(addItem([], scarf), lineKey(scarf))).toEqual([]);
   });
 
   it("updates quantity, and removes the line at 0", () => {
-    const items = addItem([], shirt);
-    expect(updateQty(items, shirt.id, 3)[0].qty).toBe(3);
-    expect(updateQty(items, shirt.id, 0)).toEqual([]);
+    const items = addItem([], scarf);
+    expect(updateQty(items, lineKey(scarf), 3)[0].qty).toBe(3);
+    expect(updateQty(items, lineKey(scarf), 0)).toEqual([]);
   });
 
-  it("totals price × qty across lines", () => {
-    const items = addItem(addItem(addItem([], shirt), shirt), tote);
-    expect(cartTotal(items)).toBe(1899 * 2 + 999);
+  it("totals price × qty across lines, in cents", () => {
+    const items = addItem(addItem(addItem([], scarf), scarf), tote);
+    expect(cartTotal(items)).toBe(3499 * 2 + 1999);
   });
 
   it("an empty cart totals 0", () => {

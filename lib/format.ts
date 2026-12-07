@@ -1,10 +1,6 @@
-const inr = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
-/** Formats whole rupees, e.g. 1899 → "₹1,899" */
-export function formatPrice(rupees: number): string {
-  return inr.format(rupees);
+/** Formats cents, e.g. 4999 → "$49.99" (the Figma kit prices in US dollars) */
+export function formatPrice(cents: number): string {
+  return usd.format(cents / 100);
 }

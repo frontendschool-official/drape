@@ -1,20 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
+import { buttonClass } from "./Button";
 
 export function CartEmpty() {
   return (
-    <div className="mt-16 text-center">
-      <div
-        aria-hidden
-        className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-surface text-4xl"
-      >
-        🛍
+    <div className="mt-16 flex flex-col items-center px-4 text-center">
+      <div className="flex size-24 items-center justify-center rounded-full bg-surface">
+        <Image src="/icons/cart-filled.svg" alt="" width={40} height={40} />
       </div>
-      <p className="mt-4 font-bold">Your cart is empty</p>
-      <p className="text-xs text-muted">Start with something you love</p>
-      <Link
-        href="/"
-        className="mt-6 block w-full rounded-button bg-ink py-3 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2"
-      >
+      <p className="mt-4 text-title font-bold">Your cart is empty</p>
+      <p className="mt-1 text-small text-muted">Start with something you love</p>
+      <Link href="/" className={buttonClass("primary", "mt-6")}>
         Browse the store
       </Link>
     </div>

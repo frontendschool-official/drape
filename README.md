@@ -1,6 +1,13 @@
 # DRAPE: Claude Code Masterclass, Figma to Production
 
+[![CI](https://github.com/frontendschool-official/drape/actions/workflows/ci.yml/badge.svg)](https://github.com/frontendschool-official/drape/actions/workflows/ci.yml)
+![Next.js 15](https://img.shields.io/badge/Next.js-15-000?logo=nextdotjs)
+![Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-d97757)
+[![MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 Companion code for the **[frontendschool.in](https://frontendschool.in) Claude Code Masterclass**: a fashion store taken from a Figma design to a tested, deployed full-stack app with Claude Code, its skills, agents, hooks and MCP servers.
+
+![DRAPE: Home, Product, Cart, Categories and Shipping screens](docs/images/screens.png)
 
 **Every chapter of the video is a commit.** Read the history from the first commit to see the project grow, step by step.
 
@@ -39,6 +46,10 @@ git checkout <commit>   # jump to any chapter
 | 17  | Ship it               | GitHub Actions CI, PR template, daily health check, Vercel        | [docs/17](docs/17-ship-it.md)          |
 | 18  | Bonus: Code Connect   | `figma/Button.figma.tsx`                                          | [docs/18](docs/18-code-connect.md)     |
 | 19  | Lessons + cheat sheet |                                                                   | [docs/19](docs/19-cheat-sheet.md)      |
+
+### Update: the real Figma kit
+
+The videos use a placeholder design. The latest commit rebuilds the UI from the real kit through the Figma MCP (dark theme, Poppins, the kit's products and photos, bottom tab bar, sizes, shipping methods, Order Placed page). See [docs/20](docs/20-match-the-real-kit.md) for what changed and [docs/figma-frames.md](docs/figma-frames.md) for the frame behind each route. To see the code exactly as in the videos, run `git checkout acec384` (the ch19 commit).
 
 ## What's in `.claude/`
 

@@ -2,37 +2,44 @@
 
 import Link from "next/link";
 import { useCart } from "@/lib/cart-store";
-import { cartTotal } from "@/lib/cart";
+import { cartTotal, lineKey } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { useHydrated } from "@/lib/use-hydrated";
+import { buttonClass } from "./Button";
 import { CartItem } from "./CartItem";
 import { CartEmpty } from "./CartEmpty";
 import { CartSkeleton } from "./CartSkeleton";
+import { SummaryRow } from "./SummaryRow";
 
 export function CartView() {
-  const { items, remove, setQty } = useCart();
+  const { items, setQty } = useCart();
   const hydrated = useHydrated();
 
   if (!hydrated) return <CartSkeleton />;
   if (items.length === 0) return <CartEmpty />;
 
+  const subtotal = cartTotal(items);
   return (
     <>
-      <ul className="mt-2 divide-y divide-surface">
+      <ul>
         {items.map((line) => (
-          <CartItem key={line.id} line={line} onRemove={remove} onQtyChange={setQty} />
+          <CartItem key={lineKey(line)} line={line} onQtyChange={setQty} />
         ))}
       </ul>
-      <div className="mt-4 flex justify-between border-t border-surface pt-3 text-sm font-bold">
-        <span>Total</span>
-        <span data-testid="cart-total">{formatPrice(cartTotal(items))}</span>
+      <div className="sticky bottom-24 mt-auto bg-bg">
+        <dl>
+          <SummaryRow label="Subtotal" value={formatPrice(subtotal)} />
+          {/* Standard shipping is free; express is chosen (and priced) on the next screen */}
+          <SummaryRow label="Shipping" value="Free" />
+          <SummaryRow label="Taxes" value="Included" />
+          <SummaryRow label="Total" value={formatPrice(subtotal)} testId="cart-total" />
+        </dl>
+        <div className="px-4 py-3">
+          <Link href="/checkout" className={buttonClass()}>
+            Proceed to Checkout
+          </Link>
+        </div>
       </div>
-      <Link
-        href="/checkout"
-        className="mt-4 block w-full rounded-button bg-ink py-3 text-center text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2"
-      >
-        Checkout
-      </Link>
     </>
   );
 }

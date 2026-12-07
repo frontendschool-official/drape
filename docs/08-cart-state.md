@@ -12,13 +12,13 @@
 
    → [`lib/cart-store.ts`](../lib/cart-store.ts) (Zustand + `persist`, saved under `drape-cart`) and pure, testable functions in [`lib/cart.ts`](../lib/cart.ts).
 
-2. **Run it and click through.** Add the Linen Shirt twice: the badge says **3**, not 2.
+2. **Run it and click through.** Add the Wool Blend Scarf twice: the badge says **3**, not 2.
    The first version incremented the quantity _and_ pushed a new line. That version is in its own commit, so you can see it.
 3. Give Claude exact reproduction steps:
 
    ```
    Bug: add the same item twice → badge shows 3, expected 2.
-   Steps: open /product/linen-shirt, click Add to cart twice.
+   Steps: open /product/wool-blend-scarf, click Add to Cart twice.
    ```
 
    Fixed in the following commit: increment the existing line, or add a new one, never both.

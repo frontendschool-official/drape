@@ -10,18 +10,20 @@ test("log in → add to cart → pay with the test card → order paid", async (
   await page.getByLabel("Password").fill(process.env.E2E_PASSWORD!);
   await page.getByRole("button", { name: "Log in" }).click();
 
-  await page.goto("/product/linen-shirt");
-  await page.getByRole("button", { name: "Add to cart" }).click();
+  await page.goto("/product/wool-blend-scarf");
+  await page.getByRole("button", { name: "Add to Cart" }).click();
   await page.goto("/checkout");
   for (const [label, value] of [
-    ["Full name", "Test User"],
-    ["Address", "1 MG Road"],
-    ["City", "Bengaluru"],
-    ["PIN code", "560001"],
+    ["Full Name", "Test User"],
+    ["Address", "123 Elm Street"],
+    ["City", "Springfield"],
+    ["State/Province", "IL"],
+    ["Zip/Postal Code", "62704"],
+    ["Phone Number", "5550100"],
   ]) {
     await page.getByLabel(label).fill(value);
   }
-  await page.getByRole("button", { name: /^Pay/ }).click();
+  await page.getByRole("button", { name: "Continue to Payment" }).click();
 
   // Stripe-hosted page (test mode)
   await page.waitForURL(/checkout\.stripe\.com/);
@@ -31,11 +33,13 @@ test("log in → add to cart → pay with the test card → order paid", async (
   await page.getByRole("button", { name: /Pay/ }).click();
 
   await page.waitForURL(/\/orders\//);
-  await expect(page.getByRole("heading", { name: /Order paid|Payment processing/ })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /Thank you for your order|Payment processing/ }),
+  ).toBeVisible();
   await expect
     .poll(async () => {
       await page.reload();
-      return page.getByRole("heading", { name: "Order paid" }).isVisible();
+      return page.getByRole("heading", { name: "Thank you for your order!" }).isVisible();
     })
     .toBe(true);
 });

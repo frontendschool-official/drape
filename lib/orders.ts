@@ -1,27 +1,47 @@
 import "server-only";
 import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "./db";
-import { orderItems, orders } from "./db/schema";
+import { orderItems, orders, products } from "./db/schema";
 import type { PricedLine } from "./pricing";
+import type { ShippingMethod } from "./shipping";
+import type { ShippingAddress } from "./validation";
 
-export async function createPendingOrder(userId: string, lines: PricedLine[], total: number) {
+export interface OrderShipping {
+  method: ShippingMethod;
+  fee: number;
+  address: ShippingAddress;
+}
+
+/** total = items + shipping fee, in cents, computed on the server */
+export async function createPendingOrder(
+  userId: string,
+  lines: PricedLine[],
+  total: number,
+  shipping: OrderShipping,
+) {
   const db = getDb();
   if (!db) throw new Error("Database not configured");
   return db.transaction(async (tx) => {
     const [order] = await tx
       .insert(orders)
-      .values({ userId, total, status: "pending" })
+      .values({
+        userId,
+        total,
+        status: "pending",
+        shippingMethod: shipping.method,
+        shippingFee: shipping.fee,
+        shippingAddress: shipping.address,
+      })
       .returning();
-    await tx
-      .insert(orderItems)
-      .values(
-        lines.map((l) => ({
-          orderId: order.id,
-          productId: l.productId,
-          price: l.price,
-          qty: l.qty,
-        })),
-      );
+    await tx.insert(orderItems).values(
+      lines.map((l) => ({
+        orderId: order.id,
+        productId: l.productId,
+        size: l.size,
+        price: l.price,
+        qty: l.qty,
+      })),
+    );
     return order;
   });
 }
@@ -58,4 +78,22 @@ export async function getOrderForUser(orderId: string, userId: string) {
     .where(and(eq(orders.id, orderId), eq(orders.userId, userId)))
     .limit(1);
   return order;
+}
+
+/** Lines of one order with product name and photo, for the Order Placed page. */
+export async function getOrderLines(orderId: string) {
+  const db = getDb();
+  if (!db) return [];
+  return db
+    .select({
+      productId: orderItems.productId,
+      size: orderItems.size,
+      price: orderItems.price,
+      qty: orderItems.qty,
+      name: products.name,
+      image: products.image,
+    })
+    .from(orderItems)
+    .innerJoin(products, eq(products.id, orderItems.productId))
+    .where(eq(orderItems.orderId, orderId));
 }

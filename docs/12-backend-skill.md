@@ -9,7 +9,7 @@ The backend needs a skill too: [`api-conventions`](../.claude/skills/api-convent
 
 ## Live failure
 
-Claude's first `POST /api/checkout` used the **price sent from the browser**. Anyone could change it and pay ₹1 for a shirt. That version is its own commit; compare it with the fix:
+Claude's first `POST /api/checkout` used the **price sent from the browser**. Anyone could change it and pay $0.01 for a sweater. That version is its own commit; compare it with the fix:
 
 ```bash
 git log --oneline -- app/api/checkout/route.ts

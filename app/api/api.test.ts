@@ -31,6 +31,18 @@ const { POST: checkout } = await import("./checkout/route");
 const { GET: listOrders } = await import("./orders/route");
 const { POST: webhook } = await import("./webhooks/stripe/route");
 
+const shipping = {
+  method: "express",
+  address: {
+    name: "Test User",
+    address: "123 Elm Street",
+    city: "Springfield",
+    state: "IL",
+    zip: "62704",
+    phone: "5550100",
+  },
+};
+
 const json = (body: unknown) =>
   new Request("http://localhost/api/checkout", { method: "POST", body: JSON.stringify(body) });
 
@@ -44,25 +56,45 @@ beforeEach(() => {
 describe("POST /api/checkout", () => {
   it("logged out → 401", async () => {
     getUser.mockResolvedValue(null);
-    const res = await checkout(json({ items: [{ id: "linen-shirt", qty: 1 }] }));
+    const res = await checkout(
+      json({ items: [{ id: "wool-blend-scarf", size: "M", qty: 1 }], shipping }),
+    );
     expect(res.status).toBe(401);
     expect((await res.json()).error.code).toBe("UNAUTHORIZED");
   });
 
   it("bad input → 400 in the shared error format", async () => {
     getUser.mockResolvedValue({ id: "u1" });
-    const res = await checkout(json({ items: [] }));
+    const res = await checkout(json({ items: [], shipping }));
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: { code: "BAD_REQUEST", message: "Invalid cart" } });
   });
 
-  it("uses the DB price, not the client's", async () => {
+  it("uses the DB price and the server's shipping fee, not the client's", async () => {
     getUser.mockResolvedValue({ id: "u1", email: "a@b.co" });
-    const res = await checkout(json({ items: [{ id: "linen-shirt", qty: 2, price: 1 }] }));
+    const res = await checkout(
+      json({
+        items: [{ id: "wool-blend-scarf", size: "M", qty: 2, price: 1 }],
+        shipping: { ...shipping, fee: 0 },
+      }),
+    );
     expect(res.status).toBe(200);
-    expect(createPendingOrder).toHaveBeenCalledWith("u1", expect.any(Array), 3798);
-    const lineItems = sessionsCreate.mock.calls[0][0].line_items;
-    expect(lineItems[0].price_data.unit_amount).toBe(189900);
+    // 2 × $34.99 + $10.00 express shipping, in cents
+    expect(createPendingOrder).toHaveBeenCalledWith(
+      "u1",
+      expect.any(Array),
+      7998,
+      expect.objectContaining({ method: "express", fee: 1000 }),
+    );
+    const args = sessionsCreate.mock.calls[0][0];
+    expect(args.line_items[0].price_data).toMatchObject({ currency: "usd", unit_amount: 3499 });
+    expect(args.shipping_options[0].shipping_rate_data.fixed_amount.amount).toBe(1000);
+  });
+
+  it("missing shipping address → 400", async () => {
+    getUser.mockResolvedValue({ id: "u1" });
+    const res = await checkout(json({ items: [{ id: "wool-blend-scarf", size: "M", qty: 1 }] }));
+    expect(res.status).toBe(400);
   });
 });
 

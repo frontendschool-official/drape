@@ -1,30 +1,35 @@
 export interface CartLine {
   id: string;
   name: string;
-  /** Whole rupees, for display only. The server re-reads prices at checkout (chapter 12). */
+  /** Cents, for display only. The server re-reads prices at checkout (chapter 12). */
   price: number;
-  color: string;
+  image: string;
+  size: string;
   qty: number;
 }
 
 export type NewLine = Omit<CartLine, "qty">;
 
+/** One line per product AND size: an M and an L of the same scarf are two lines. */
+export const lineKey = (l: { id: string; size: string }) => `${l.id}:${l.size}`;
+
 // Fixed in chapter 08: increment the existing line, or add a new one, never both.
 export function addItem(items: CartLine[], product: NewLine, qty = 1): CartLine[] {
-  const exists = items.some((i) => i.id === product.id);
+  const key = lineKey(product);
+  const exists = items.some((i) => lineKey(i) === key);
   if (exists) {
-    return items.map((i) => (i.id === product.id ? { ...i, qty: i.qty + qty } : i));
+    return items.map((i) => (lineKey(i) === key ? { ...i, qty: i.qty + qty } : i));
   }
   return [...items, { ...product, qty }];
 }
 
-export function removeItem(items: CartLine[], id: string): CartLine[] {
-  return items.filter((i) => i.id !== id);
+export function removeItem(items: CartLine[], key: string): CartLine[] {
+  return items.filter((i) => lineKey(i) !== key);
 }
 
-export function updateQty(items: CartLine[], id: string, qty: number): CartLine[] {
-  if (qty < 1) return removeItem(items, id);
-  return items.map((i) => (i.id === id ? { ...i, qty } : i));
+export function updateQty(items: CartLine[], key: string, qty: number): CartLine[] {
+  if (qty < 1) return removeItem(items, key);
+  return items.map((i) => (lineKey(i) === key ? { ...i, qty } : i));
 }
 
 export function countItems(items: CartLine[]): number {

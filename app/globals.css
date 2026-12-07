@@ -3,5 +3,11 @@
 @tailwind utilities;
 
 body {
-  @apply bg-bg text-ink antialiased;
+  @apply bg-bg font-sans text-white antialiased;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

@@ -1,26 +1,33 @@
 import type { Config } from "tailwindcss";
 
-// Tokens from the DRAPE Figma file (see .claude/skills/drape-design-system/SKILL.md)
+// Tokens from the DRAPE Figma kit (see .claude/skills/drape-design-system/SKILL.md)
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        bg: "#FAF7F2",
-        surface: "#EFE9E0",
-        ink: "#1D1B19",
-        accent: "#B4532A",
-        muted: "#777777",
+        bg: "#0f1a24",
+        surface: "#21364a",
+        nav: "#172633",
+        line: "#304d69",
+        muted: "#8fadcc",
+        primary: "#0d80f2",
+        "star-off": "#42698f",
       },
       borderRadius: {
-        card: "12px",
-        button: "14px",
+        card: "8px",
+        button: "8px",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Poppins", "system-ui", "sans-serif"],
       },
-      letterSpacing: {
-        logo: "0.12em",
+      fontSize: {
+        tab: ["12px", "18px"],
+        small: ["14px", "21px"],
+        body: ["16px", "24px"],
+        title: ["18px", "23px"],
+        heading: ["22px", "28px"],
+        rating: ["36px", "45px"],
       },
     },
   },

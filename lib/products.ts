@@ -1,32 +1,112 @@
-export type Category = "shirts" | "dresses" | "bags" | "basics";
+export type Category =
+  "women" | "men" | "shoes" | "accessories" | "beauty" | "home" | "electronics" | "sports";
 
 export interface Product {
   id: string;
   name: string;
-  /** Price in whole rupees */
+  /** Price in cents (USD), e.g. 4999 = $49.99 */
   price: number;
   category: Category;
-  /** Placeholder swatch colour until real product photos are added */
-  color: string;
+  /** Photo path under /public, downloaded from the Figma kit */
+  image: string;
+  description: string;
 }
 
-// Static catalogue for the frontend chapters. Chapter 11 moves this into the database.
+// Static catalogue: the six products from the Figma kit's Home frame.
+// Chapter 11 moves this into the database (drizzle/seed.sql holds the same rows).
 export const PRODUCTS: Product[] = [
-  { id: "linen-shirt", name: "Linen Shirt", price: 1899, category: "shirts", color: "#C9B8A6" },
-  { id: "wide-trousers", name: "Wide Trousers", price: 2499, category: "basics", color: "#8FA3B5" },
-  { id: "knit-cardigan", name: "Knit Cardigan", price: 2999, category: "basics", color: "#D8A48F" },
-  { id: "canvas-tote", name: "Canvas Tote", price: 999, category: "bags", color: "#A8B59A" },
-  { id: "silk-scarf", name: "Silk Scarf", price: 1299, category: "dresses", color: "#B9A0C4" },
-  { id: "cotton-tee", name: "Cotton Tee", price: 799, category: "shirts", color: "#E0C27A" },
+  {
+    id: "cozy-knit-sweater",
+    name: "Cozy Knit Sweater",
+    price: 4999,
+    category: "women",
+    image: "/products/cozy-knit-sweater.png",
+    description:
+      "A relaxed, chunky rib-knit sweater with dropped shoulders. Soft enough for every day, warm enough for winter evenings.",
+  },
+  {
+    id: "classic-denim-jeans",
+    name: "Classic Denim Jeans",
+    price: 5999,
+    category: "men",
+    image: "/products/classic-denim-jeans.png",
+    description:
+      "Mid-wash denim with a classic five-pocket cut. Sturdy cotton that softens and fades beautifully with wear.",
+  },
+  {
+    id: "leather-ankle-boots",
+    name: "Leather Ankle Boots",
+    price: 8999,
+    category: "shoes",
+    image: "/products/leather-ankle-boots.png",
+    description:
+      "Chelsea-style ankle boots in tan leather with elastic side panels and a durable stacked sole.",
+  },
+  {
+    id: "cotton-crewneck-tee",
+    name: "Cotton Crewneck Tee",
+    price: 2499,
+    category: "men",
+    image: "/products/cotton-crewneck-tee.png",
+    description:
+      "An everyday crewneck in heavyweight cotton jersey. Holds its shape wash after wash.",
+  },
+  {
+    id: "wool-blend-scarf",
+    name: "Wool Blend Scarf",
+    price: 3499,
+    category: "accessories",
+    image: "/products/wool-blend-scarf.png",
+    description:
+      "An indispensable addition to your cold-weather collection, this scarf effortlessly blends superior comfort with sophisticated style.",
+  },
+  {
+    id: "canvas-tote-bag",
+    name: "Canvas Tote Bag",
+    price: 1999,
+    category: "accessories",
+    image: "/products/canvas-tote-bag.png",
+    description:
+      "A roomy natural-canvas tote with long handles. Fits a laptop, groceries or a day at the beach.",
+  },
 ];
 
-export const CATEGORIES: { slug: Category | "all"; label: string }[] = [
-  { slug: "all", label: "All" },
-  { slug: "shirts", label: "Shirts" },
-  { slug: "dresses", label: "Dresses" },
-  { slug: "bags", label: "Bags" },
-  { slug: "basics", label: "Basics" },
+/** The Categories frame: a 2 × 4 grid of tiles. */
+export const CATEGORIES: { slug: Category; label: string; image: string }[] = [
+  { slug: "women", label: "Women", image: "/categories/women.png" },
+  { slug: "men", label: "Men", image: "/categories/men.png" },
+  { slug: "shoes", label: "Shoes", image: "/categories/shoes.png" },
+  { slug: "accessories", label: "Accessories", image: "/categories/accessories.png" },
+  { slug: "beauty", label: "Beauty", image: "/categories/beauty.png" },
+  { slug: "home", label: "Home", image: "/categories/home.png" },
+  { slug: "electronics", label: "Electronics", image: "/categories/electronics.png" },
+  { slug: "sports", label: "Sports", image: "/categories/sports.png" },
 ];
+
+/** The chips on the Home frame. "Featured" is the home page itself. */
+export const COLLECTIONS = [
+  { slug: "featured", label: "Featured", ids: PRODUCTS.map((p) => p.id) },
+  {
+    slug: "new-arrivals",
+    label: "New Arrivals",
+    ids: ["cozy-knit-sweater", "wool-blend-scarf", "canvas-tote-bag"],
+  },
+  {
+    slug: "best-sellers",
+    label: "Best Sellers",
+    ids: ["classic-denim-jeans", "cotton-crewneck-tee", "leather-ankle-boots"],
+  },
+  { slug: "sale", label: "Sale", ids: ["cotton-crewneck-tee", "canvas-tote-bag"] },
+] as const;
+
+export type CollectionSlug = (typeof COLLECTIONS)[number]["slug"];
+
+export const SIZES = ["S", "M", "L"] as const;
+export const COLORS = [
+  { name: "Black", value: "#000000" },
+  { name: "White", value: "#ffffff" },
+  { name: "Red", value: "#ff0000" },
+] as const;
 
 export function getProducts(category?: Category): Product[] {
   return category ? PRODUCTS.filter((p) => p.category === category) : PRODUCTS;

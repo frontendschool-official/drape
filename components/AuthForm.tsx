@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { createSupabaseBrowser } from "@/lib/supabase/client";
 import { Button } from "./Button";
+import { Field } from "./Field";
 
 interface AuthFormProps {
   mode: "login" | "signup";
@@ -37,68 +38,53 @@ export function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-8">
-      <h1 className="text-2xl font-extrabold">
+    <form onSubmit={onSubmit} className="pt-4">
+      <h2 className="px-4 pb-1 text-heading font-bold">
         {mode === "login" ? "Welcome back" : "Create your account"}
-      </h1>
-      <p className="text-xs text-muted">
+      </h2>
+      <p className="px-4 text-small text-muted">
         {mode === "login" ? "Log in to continue to checkout" : "It takes less than a minute"}
       </p>
-      {(["email", "password"] as const).map((f) => (
-        <div key={f} className="mt-4">
-          <label htmlFor={f} className="text-xs text-muted">
-            {f === "email" ? "Email" : "Password"}
-          </label>
-          <input
-            id={f}
-            name={f}
-            type={f}
-            required
-            minLength={f === "password" ? 8 : undefined}
-            autoComplete={
-              f === "email" ? "email" : mode === "login" ? "current-password" : "new-password"
-            }
-            className="mt-1 w-full rounded-card bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink"
-          />
-        </div>
-      ))}
+      <Field
+        id="email"
+        label="Email"
+        type="email"
+        placeholder="Enter your email"
+        autoComplete="email"
+        required
+      />
+      <Field
+        id="password"
+        label="Password"
+        type="password"
+        placeholder="At least 8 characters"
+        autoComplete={mode === "login" ? "current-password" : "new-password"}
+        minLength={8}
+        required
+      />
       {error && (
-        <p role="alert" className="mt-3 text-sm text-red-700">
+        <p role="alert" className="px-4 text-small text-red-400">
           {error}
         </p>
       )}
       {message && (
-        <p role="status" className="mt-3 text-sm text-green-700">
+        <p role="status" className="px-4 text-small text-primary">
           {message}
         </p>
       )}
-      <div className="mt-6">
+      <div className="px-4 py-3">
         <Button type="submit" disabled={busy}>
           {mode === "login" ? "Log in" : "Create account"}
         </Button>
       </div>
-      <p className="mt-4 text-center text-xs text-muted">
-        {mode === "login" ? (
-          <>
-            New here?{" "}
-            <Link
-              href={`/signup?next=${encodeURIComponent(next)}`}
-              className="font-bold text-ink underline"
-            >
-              Create an account
-            </Link>
-          </>
-        ) : (
-          <>
-            Already have an account?{" "}
-            <Link
-              href={`/login?next=${encodeURIComponent(next)}`}
-              className="font-bold text-ink underline"
-            >
-              Log in
-            </Link>
-          </>
-        )}
+      <p className="px-4 text-center text-small text-muted">
+        {mode === "login" ? "New here? " : "Already have an account? "}
+        <Link
+          href={`/${mode === "login" ? "signup" : "login"}?next=${encodeURIComponent(next)}`}
+          className="font-bold text-white underline"
+        >
+          {mode === "login" ? "Create an account" : "Log in"}
+        </Link>
       </p>
     </form>
   );

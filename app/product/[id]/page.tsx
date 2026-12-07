@@ -1,10 +1,10 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Header } from "@/components/Header";
-import { AddToCartButton } from "@/components/AddToCartButton";
+import { AppHeader } from "@/components/AppHeader";
+import { ProductPurchase } from "@/components/ProductPurchase";
+import { Reviews } from "@/components/Reviews";
+import { ShareButton } from "@/components/ShareButton";
 import { findProduct } from "@/lib/catalog";
-import { formatPrice } from "@/lib/format";
-
-const SIZES = ["S", "M", "L", "XL"];
 
 // Product data comes from the database: refresh it every minute
 export const revalidate = 60;
@@ -15,47 +15,24 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   if (!product) notFound();
 
   return (
-    <main className="mx-auto max-w-md px-4 pb-10">
-      <Header />
-      <div
-        role="img"
-        aria-label={product.name}
-        className="mt-2 aspect-[4/5] w-full rounded-card"
-        style={{ backgroundColor: product.color }}
+    <main>
+      <AppHeader title="Product" backHref="/" action={<ShareButton title={product.name} />} />
+      <Image
+        src={product.image}
+        alt={product.name}
+        width={512}
+        height={512}
+        priority
+        sizes="(max-width: 448px) 100vw, 448px"
+        className="aspect-[6/5] w-full object-cover"
       />
-      <h1 className="mt-4 text-lg font-bold text-ink">{product.name}</h1>
-      <p className="text-2xl font-extrabold text-accent">{formatPrice(product.price)}</p>
-
-      <fieldset className="mt-3">
-        <legend className="sr-only">Size</legend>
-        <div className="flex gap-2">
-          {SIZES.map((s) => (
-            <label key={s} className="cursor-pointer">
-              <input
-                type="radio"
-                name="size"
-                value={s}
-                defaultChecked={s === "M"}
-                className="peer sr-only"
-              />
-              <span className="rounded-full bg-surface px-3 py-1 text-xs font-semibold peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:ring-2 peer-focus-visible:ring-ink">
-                {s}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="mt-4">
-        <AddToCartButton
-          product={{
-            id: product.id,
-            name: product.name,
-            price: product.price,
-            color: product.color,
-          }}
-        />
-      </div>
+      <h2 className="px-4 pb-3 pt-5 text-heading font-bold">{product.name}</h2>
+      <p className="px-4 pb-3 pt-1 text-body">{product.description}</p>
+      <ProductPurchase
+        product={{ id: product.id, name: product.name, price: product.price, image: product.image }}
+      >
+        <Reviews />
+      </ProductPurchase>
     </main>
   );
 }

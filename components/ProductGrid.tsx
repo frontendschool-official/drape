@@ -3,17 +3,18 @@ import { ProductCard } from "./ProductCard";
 
 interface ProductGridProps {
   products: Product[];
+  emptyText?: string;
 }
 
-export function ProductGrid({ products }: ProductGridProps) {
+export function ProductGrid({ products, emptyText = "No products here yet." }: ProductGridProps) {
   if (products.length === 0) {
-    return <p className="mt-8 text-center text-sm text-muted">No products here yet.</p>;
+    return <p className="mt-8 px-4 text-center text-body text-muted">{emptyText}</p>;
   }
   return (
-    <ul className="mt-4 grid grid-cols-2 gap-3">
-      {products.map((p) => (
+    <ul className="grid grid-cols-2 gap-3 p-4">
+      {products.map((p, i) => (
         <li key={p.id}>
-          <ProductCard product={p} />
+          <ProductCard product={p} priority={i < 2} />
         </li>
       ))}
     </ul>
