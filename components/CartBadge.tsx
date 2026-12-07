@@ -14,7 +14,7 @@ export function CartBadge() {
     <span
       data-testid="cart-count"
       aria-label={`${count} items in cart`}
-      className="absolute -right-2.5 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold leading-none text-white"
+      className="absolute -right-2.5 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold leading-none text-white"
     >
       {count}
     </span>

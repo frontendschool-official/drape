@@ -1,6 +1,6 @@
 # 20 · Update: matching the real Figma kit
 
-The videos were recorded with a placeholder design (light beige, invented tokens), because the kit could not be read at the time. This commit rebuilds the UI from the real file, the same way chapter 03 describes: Figma MCP first, code second.
+The first build of DRAPE used a placeholder design (light beige, invented tokens), because the kit could not be read at the time, and chapters 03–19 in the history still look that way. This commit rebuilds the UI from the real file, as the videos show it, the same way chapter 03 describes: Figma MCP first, code second.
 
 ## What Claude did
 
@@ -11,9 +11,9 @@ The videos were recorded with a placeholder design (light beige, invented tokens
 
 ## What changed
 
-| Before (videos)            | After (Figma kit)                                          |
+| Before (ch03–ch19)         | After (Figma kit)                                          |
 | -------------------------- | ---------------------------------------------------------- |
-| Beige `#FAF7F2`, Inter     | Dark navy `#0f1a24`, Poppins, primary blue `#0d80f2`       |
+| Beige `#FAF7F2`, Inter     | Dark navy `#0f1a24`, Poppins, accent blue `#0d80f2`        |
 | Colour blocks for products | The kit's six products and photos                          |
 | Prices in whole rupees     | Prices in **cents**, US dollars (as in the kit)            |
 | Header with a cart badge   | Bottom tab bar: Home, Categories, Cart, Profile            |

@@ -25,7 +25,7 @@ export default async function SearchPage({
           defaultValue={q}
           placeholder="Search for products"
           autoFocus
-          className="h-12 w-full rounded-card bg-surface px-4 text-body text-white placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="h-12 w-full rounded-card bg-surface px-4 text-body text-white placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         />
       </form>
       {q && <ProductGrid products={products} emptyText={`No products match “${q}”.`} />}

@@ -20,7 +20,7 @@ export function Reviews() {
             <div key={i} className="contents">
               <dt className="text-small">{5 - i}</dt>
               <dd className="h-2 overflow-hidden rounded bg-line">
-                <div className="h-full rounded bg-primary" style={{ width: `${pct}%` }} />
+                <div className="h-full rounded bg-accent" style={{ width: `${pct}%` }} />
               </dd>
               <dd className="text-right text-small text-muted">{pct}%</dd>
             </div>

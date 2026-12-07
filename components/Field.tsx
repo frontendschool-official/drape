@@ -16,7 +16,7 @@ export function Field({ id, label, className = "", ...props }: FieldProps) {
         id={id}
         name={id}
         {...props}
-        className={`h-14 w-full rounded-card bg-surface p-4 text-body text-white placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
+        className={`h-14 w-full rounded-card bg-surface p-4 text-body text-white placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`}
       />
     </div>
   );

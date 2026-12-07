@@ -9,15 +9,15 @@ Extracted from the Figma kit "E-Commerce App UI Kit – Fashion & Clothing Store
 
 ## Tokens
 
-| Token                                | Value     | Tailwind                     |
-| ------------------------------------ | --------- | ---------------------------- |
-| Background (every screen)            | `#0f1a24` | `bg-bg`                      |
-| Surface (chips, inputs, steppers)    | `#21364a` | `bg-surface`                 |
-| Nav bar, category tiles              | `#172633` | `bg-nav`                     |
-| Lines (borders, empty rating bars)   | `#304d69` | `border-line`, `bg-line`     |
-| Muted text (prices, sizes, captions) | `#8fadcc` | `text-muted`                 |
-| Primary (CTA, stars, rating bars)    | `#0d80f2` | `bg-primary`, `text-primary` |
-| Text                                 | `#ffffff` | `text-white`                 |
+| Token                                | Value     | Tailwind                   |
+| ------------------------------------ | --------- | -------------------------- |
+| Background (every screen)            | `#0f1a24` | `bg-bg`                    |
+| Surface (chips, inputs, steppers)    | `#21364a` | `bg-surface`               |
+| Nav bar, category tiles              | `#172633` | `bg-nav`                   |
+| Lines (borders, empty rating bars)   | `#304d69` | `border-line`, `bg-line`   |
+| Muted text (prices, sizes, captions) | `#8fadcc` | `text-muted`               |
+| Accent (CTA, stars, rating bars)     | `#0d80f2` | `bg-accent`, `text-accent` |
+| Text                                 | `#ffffff` | `text-white`               |
 
 ## Type: Poppins (self-hosted with `@fontsource/poppins`)
 
@@ -45,16 +45,16 @@ Extracted from the Figma kit "E-Commerce App UI Kit – Fashion & Clothing Store
 ## Components
 
 - **ProductCard**: photo 3:4, `rounded-card`, name `text-body font-medium`, price `text-small text-muted`. Never use a colour block instead of the photo.
-- **Chip**: `h-8 px-4 rounded-card bg-surface text-small font-medium`. The active chip is `bg-primary`.
+- **Chip**: `h-8 px-4 rounded-card bg-surface text-small font-medium`. The active chip is `bg-accent`.
 - **Input**: label `text-body font-medium pb-2`, field `h-14 rounded-card bg-surface p-4 placeholder:text-muted`.
-- **Radio card**: `rounded-card border border-line p-4`; checked radio is the primary ring.
+- **Radio card**: `rounded-card border border-line p-4`; checked radio is the accent ring.
 - **Stepper**: two 28px `rounded-full bg-surface` buttons around the quantity.
 - **Category tile**: `bg-nav border border-line rounded-card p-4`, 40px photo, label `font-bold`.
 - Photos live in `public/` (downloaded from Figma). Never hotlink Figma asset URLs.
 
 ## Buttons
 
-- **Primary**: `h-12 rounded-button bg-primary font-bold text-white`, full width. Never an outline button for a primary action.
+- **Primary**: `h-12 rounded-button bg-accent font-bold text-white`, full width. Never an outline button for a primary action.
 - **Secondary**: `bg-surface`, same size.
 - Use `components/Button.tsx` (or `buttonClass()` for links); do not hand-style buttons.
 
@@ -67,5 +67,5 @@ Extracted from the Figma kit "E-Commerce App UI Kit – Fashion & Clothing Store
 ```tsx
 <p className="text-small text-muted">{formatPrice(product.price)}</p>
 <Button>Add to Cart</Button>
-// primary = "h-12 w-full rounded-button bg-primary px-5 text-body font-bold text-white"
+// primary = "h-12 w-full rounded-button bg-accent px-5 text-body font-bold text-white"
 ```

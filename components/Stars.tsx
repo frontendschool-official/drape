@@ -4,7 +4,7 @@ interface StarsProps {
   /** e.g. 4.5 shows four full stars and one outline */
   value: number;
   size?: number;
-  /** "summary" = outline in primary (rating block), "review" = darker outline (review rows) */
+  /** "summary" = outline in accent (rating block), "review" = darker outline (review rows) */
   tone?: "summary" | "review";
 }
 

@@ -47,9 +47,9 @@ git checkout <commit>   # jump to any chapter
 | 18  | Bonus: Code Connect   | `figma/Button.figma.tsx`                                          | [docs/18](docs/18-code-connect.md)     |
 | 19  | Lessons + cheat sheet |                                                                   | [docs/19](docs/19-cheat-sheet.md)      |
 
-### Update: the real Figma kit
+### Chapter 20: match the real Figma kit
 
-The videos use a placeholder design. The latest commit rebuilds the UI from the real kit through the Figma MCP (dark theme, Poppins, the kit's products and photos, bottom tab bar, sizes, shipping methods, Order Placed page). See [docs/20](docs/20-match-the-real-kit.md) for what changed and [docs/figma-frames.md](docs/figma-frames.md) for the frame behind each route. To see the code exactly as in the videos, run `git checkout acec384` (the ch19 commit).
+The videos show the app as it looks in the real Figma kit (dark theme, Poppins, the kit's products and photos, bottom tab bar). In the commit history, chapters 03–19 still use an earlier placeholder look; the **ch20** commit rebuilds the UI from the kit through the Figma MCP, with sizes, shipping methods and the Order Placed page. See [docs/20](docs/20-match-the-real-kit.md) for what changed and [docs/figma-frames.md](docs/figma-frames.md) for the frame behind each route.
 
 ## What's in `.claude/`
 

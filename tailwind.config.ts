@@ -11,7 +11,7 @@ const config: Config = {
         nav: "#172633",
         line: "#304d69",
         muted: "#8fadcc",
-        primary: "#0d80f2",
+        accent: "#0d80f2",
         "star-off": "#42698f",
       },
       borderRadius: {

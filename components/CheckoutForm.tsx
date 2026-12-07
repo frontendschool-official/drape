@@ -109,7 +109,7 @@ export function CheckoutForm() {
                 />
                 <span
                   aria-hidden
-                  className="size-5 rounded-full border-2 border-line peer-checked:border-primary peer-checked:bg-[radial-gradient(circle,#0d80f2_40%,transparent_45%)]"
+                  className="size-5 rounded-full border-2 border-line peer-checked:border-accent peer-checked:bg-[radial-gradient(circle,#0d80f2_40%,transparent_45%)]"
                 />
               </label>
             );

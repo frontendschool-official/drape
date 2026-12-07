@@ -35,7 +35,7 @@ export default async function OrdersPage() {
                 <span className="text-right">
                   <span className="block text-body">{formatPrice(o.total)}</span>
                   <span
-                    className={`block text-small ${o.status === "paid" ? "text-primary" : "text-muted"}`}
+                    className={`block text-small ${o.status === "paid" ? "text-accent" : "text-muted"}`}
                   >
                     {o.status === "paid" ? "Paid" : "Processing"}
                   </span>

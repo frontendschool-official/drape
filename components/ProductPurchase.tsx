@@ -35,7 +35,7 @@ export function ProductPurchase({ product, children }: ProductPurchaseProps) {
                 onChange={() => setSize(s)}
                 className="peer sr-only"
               />
-              <span className="flex h-8 items-center rounded-card bg-surface px-4 text-small font-medium peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-white">
+              <span className="flex h-8 items-center rounded-card bg-surface px-4 text-small font-medium peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-white">
                 {s}
               </span>
             </label>
@@ -59,7 +59,7 @@ export function ProductPurchase({ product, children }: ProductPurchaseProps) {
               <span className="sr-only">{c.name}</span>
               <span
                 aria-hidden
-                className="block size-10 rounded-full border border-line peer-checked:border-[3px] peer-checked:border-bg peer-checked:ring-2 peer-checked:ring-white peer-focus-visible:ring-2 peer-focus-visible:ring-primary"
+                className="block size-10 rounded-full border border-line peer-checked:border-[3px] peer-checked:border-bg peer-checked:ring-2 peer-checked:ring-white peer-focus-visible:ring-2 peer-focus-visible:ring-accent"
                 style={{ backgroundColor: c.value }}
               />
             </label>

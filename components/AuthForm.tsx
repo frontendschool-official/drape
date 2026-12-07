@@ -68,7 +68,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         </p>
       )}
       {message && (
-        <p role="status" className="px-4 text-small text-primary">
+        <p role="status" className="px-4 text-small text-accent">
           {message}
         </p>
       )}
